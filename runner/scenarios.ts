@@ -10,6 +10,8 @@ export type Scenario = {
   runs: number;
   concurrency?: number;
   resume?: boolean;
+  /** Runs the scenario in a process of its own, with these variables. */
+  env?: Record<string, string>;
   expected: number;
 };
 
@@ -43,11 +45,21 @@ export const scenarios: Record<string, Scenario> = {
     expected: sumTo(100),
   },
   resume500: {
-    title: 'Resume a hook after 500 steps',
+    title: 'Resume a hook within a second, after 500 steps',
     workflow: 'resume',
     input: { n: 500 },
     runs: 4,
     resume: true,
+    expected: sumTo(500) + RESUME_VALUE,
+  },
+  replay500: {
+    title: 'Resume a hook by replaying 500 steps',
+    workflow: 'resume',
+    input: { n: 500 },
+    runs: 4,
+    resume: true,
+    // By default a delivery stays on its run for 5 seconds after it reaches a hook.
+    env: { WORKFLOW_ORCHESTRATOR_HOOK_LINGER_MS: '0' },
     expected: sumTo(500) + RESUME_VALUE,
   },
   payload: {

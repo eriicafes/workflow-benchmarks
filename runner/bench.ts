@@ -42,22 +42,32 @@ const markdown = report({ world: options.world, rounds, names, scenarioNames, sa
 console.log(markdown);
 if (!options.check) save(options.world, markdown, { machine, loadBefore, samples });
 
-/** One fresh process on one fresh database, running every scenario. */
+/** Every scenario on one fresh database, in one fresh process and one for each scenario with its own variables. */
 async function measure(name: string, round: number): Promise<Sample> {
   const database = postgres ? await openPostgres(postgres.url) : openLocal();
   let target: Process | undefined;
+  let peakRssMb = 0;
+  const stop = async () => {
+    peakRssMb = Math.max(peakRssMb, target?.peakRssMb() ?? 0);
+    await target?.close();
+    target = undefined;
+  };
   try {
     migrate(name, database);
-    target = await startTarget(name, database);
     const samples: Record<string, ScenarioSample> = {};
-    for (const scenarioName of scenarioNames) {
+    const shared = scenarioNames.filter((scenarioName) => !scenarios[scenarioName].env);
+    const separate = scenarioNames.filter((scenarioName) => scenarios[scenarioName].env);
+    for (const scenarioName of [...shared, ...separate]) {
       const scenario = scenarios[scenarioName];
+      if (scenario.env) await stop();
+      target ??= await startTarget(name, database, { env: scenario.env });
       const warmup = Math.ceil(scenario.runs / 5);
       if (!options.check) await runScenario(target, database, { ...scenario, runs: warmup });
       const runs = options.check ? 1 : scenario.runs;
       samples[scenarioName] = await runScenario(target, database, { ...scenario, runs });
     }
-    return { name, round, scenarios: samples, peakRssMb: target.peakRssMb() };
+    await stop();
+    return { name, round, scenarios: samples, peakRssMb };
   } catch (error) {
     throw new Error(`${name} failed:\n${target?.log() ?? ''}`, { cause: error });
   } finally {

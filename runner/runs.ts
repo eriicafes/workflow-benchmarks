@@ -16,7 +16,7 @@ export async function completed(database: Database, ids: string[]): Promise<Ende
   }
 }
 
-/** Waits until a run has done its steps and its delivery has gone idle. */
+/** Waits until a run has done its steps and waits on its hook. Its delivery may still hold it in memory. */
 export async function parked(database: Database, id: string, steps: number) {
   const deadline = Date.now() + RUN_TIMEOUT_MS;
   for (;;) {

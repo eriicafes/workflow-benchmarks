@@ -76,7 +76,7 @@ async function measure(name: string, cached: boolean): Promise<ColdSample> {
     platform.nextMessage();
     await queue.call('resume', { token: 'hook', value: RESUME_VALUE });
     const resumeMs = await untilCompleted(database, waiting, platform);
-    await check(queue, database, waiting, scenarios.resume500.expected, REPLAYED_STEPS);
+    await check(queue, database, waiting, scenarios.replay500.expected, REPLAYED_STEPS);
 
     await platform.stopInstance();
     const requestedAt = performance.now();
