@@ -1,0 +1,20 @@
+{
+  "name": "workflow-benchmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node runner/setup.ts",
+    "bench": "node --disable-warning=ExperimentalWarning runner/bench.ts",
+    "bench:cold": "node --disable-warning=ExperimentalWarning runner/cold.ts",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@11.17.0"
+}

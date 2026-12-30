@@ -1,0 +1,16 @@
+{
+  "name": "workflow-benchmarks-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@workflow/cli": "5.5.0",
+    "@workflow/world-local": "5.7.3",
+    "@workflow/world-postgres": "5.9.0",
+    "workflow": "5.13.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.9.0"
+  }
+}
