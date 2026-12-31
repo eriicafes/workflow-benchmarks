@@ -2,13 +2,13 @@ module github.com/eriicafes/workflow-benchmarks/targets/go
 
 go 1.26.0
 
-require github.com/eriicafes/go-workflow v0.14.1
+require github.com/eriicafes/go-workflow v0.14.4
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/coder/websocket v1.8.14 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect
-	github.com/eriicafes/workflow-sdk-native/go v0.3.0 // indirect
+	github.com/eriicafes/workflow-sdk-native/go v0.4.1 // indirect
 	github.com/fxamacker/cbor/v2 v2.10.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect

@@ -3540,9 +3540,9 @@ dependencies = [
 
 [[package]]
 name = "workflow-sdk-rs"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a80ef8c40d9e900cf51df6af13a0abc3460539d2ed80fd7929fe42e78f64c016"
+checksum = "b78c1bd4471e34ba340214a8a03e4e474c08ffcbc6c3482c59267955766138cb"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -3574,9 +3574,9 @@ dependencies = [
 
 [[package]]
 name = "workflow-sdk-rs-core"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9dc90c40321a20e9cddd36ac5115960e146ced057d2ed831b1cc3db0a263443d"
+checksum = "09e17a34ccfff8d29291799bc4449134ba3db247b69d9b6afaf12e43d386cb42"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -3593,9 +3593,9 @@ dependencies = [
 
 [[package]]
 name = "workflow-sdk-rs-macros"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bf2cf7463d83652a6ca404d3611f0ea14a0957bb70a01e2c63701b1e1c705dd4"
+checksum = "7fe03262ffcba7a379807301b170b98702bd1f8852ad911c3b6bed46165ba654"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3604,9 +3604,9 @@ dependencies = [
 
 [[package]]
 name = "workflow-sdk-rs-protocol"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "62e1c1400142b0cf4414e7d026642f757d1ba595cefa21eab3594572f87f01f2"
+checksum = "69036b36bbcadfc3bee6c811a295544b9b8f74d5da9b575d4be16000929537b5"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -3615,9 +3615,9 @@ dependencies = [
 
 [[package]]
 name = "workflow-sdk-rs-protocol-macros"
-version = "0.4.0"
+version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d366ca63c2ea8ea822e386f02759268eddd32347a6cc6e90ed4596d51ee853f"
+checksum = "32c196a2c74602a7deb0977a49235979ff2839cd62784cdd3ec21b34fe718fed"
 dependencies = [
  "proc-macro2",
  "quote",

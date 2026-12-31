@@ -10,7 +10,7 @@ const build = path.join(root, '.build');
 // checkout WORKFLOW_FORK names.
 const fork = process.env.WORKFLOW_FORK
   ? { url: path.resolve(process.env.WORKFLOW_FORK), commit: 'HEAD' }
-  : { url: 'https://github.com/eriicafes/vercel-workflow.git', commit: 'ac078ba0d9e7f753c358062eee7bd25a33dabf3d' };
+  : { url: 'https://github.com/eriicafes/vercel-workflow.git', commit: '6c6c9bf3ed5bb1edd7bacfd66ac257ff9d625ead' };
 // The packages the fork changes. The rest come from npm, as in the js target.
 const forkPackages = ['core', 'builders'];
 
