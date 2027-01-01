@@ -8,23 +8,23 @@ memory:
 | `js` | The published Workflow SDK, `workflow` 5.13.2. The baseline. |
 | `fork-js` | The [fork](https://github.com/eriicafes/vercel-workflow) with its native core off. A control: it should match `js`. |
 | `fork` | The fork on its native core. |
-| `go` | [go-workflow](https://github.com/eriicafes/go-workflow) 0.14.4 |
-| `rust` | [workflow-sdk-rs](https://github.com/eriicafes/workflow-sdk-native) 0.4.1 |
+| `go` | [go-workflow](https://github.com/eriicafes/go-workflow) 0.15.1 |
+| `rust` | [workflow-sdk-rs](https://github.com/eriicafes/workflow-sdk-native) 0.5.1 |
 
 ## Results
 
-Medians on an Apple M2 with 8 GB of memory. `fork-js` is left out because it stays within
-6% of `js`, so treat differences of that size as noise.
+Medians on an Apple M2 with 8 GB of memory. `fork-js` is left out because its speed
+stays within 3% of `js`, other than at a single step, where times are too short
+for whole milliseconds to compare. Treat differences of a few percent as noise.
 
 - **Native core:** 1.3x as fast as JS at 1,000 steps in a row on Postgres and
-  5.8x on the Local World. It is 12% slower at 100 steps at once on the Local
-  World, and up to 10% slower at cold starts. Resuming a hook after 500 steps
-  takes about as long as in JS.
-- **Go:** as fast as JS or faster once running, and up to 6x as fast. A cold
-  start from a request is slower than JS's unless Go's compiled core is
-  deployed with the function. On the Local World it uses 3.5x JS's CPU time
-  under load.
-- **Rust:** faster than JS at everything, from 1.6x to 18x.
+  6.2x on the Local World. It is 6% slower at 100 steps at once on the Local
+  World, and up to 8% slower at cold starts. Resuming a hook after 500 steps
+  takes up to 7% longer than in JS.
+- **Go:** faster than JS at everything once running, by up to 17x. A cold start
+  from a request is slower than JS's unless Go's compiled core is deployed with
+  the function. On the Local World it uses 1.7x JS's CPU time under load.
+- **Rust:** faster than JS at everything, from 1.6x to 19x.
 - **Resuming within a second** takes as long as resuming later: every SDK
   replays the run, even while a process still holds it in memory.
 
@@ -32,41 +32,41 @@ Postgres:
 
 | Scenario | JS | Fork | Go | Rust |
 | --- | --- | --- | --- | --- |
-| 1 step | 7 ms | 7 ms | 6 ms | 4 ms |
-| 1,000 steps in a row | 3003 ms | 2343 ms | 616 ms | 292 ms |
-| 100 steps at once | 287 ms | 293 ms | 58 ms | 137 ms |
-| Resume a hook within a second, after 500 steps | 63 ms | 67 ms | 43 ms | 37 ms |
-| Resume a hook by replaying 500 steps | 63 ms | 66 ms | 41.5 ms | 33 ms |
-| 20 steps passing a 45 KB document | 231 ms | 237 ms | 176 ms | 116 ms |
-| 300 runs of 5 steps, 50 starts at a time | 93.7 runs/s | 99.3 runs/s | 576 runs/s | 601 runs/s |
+| 1 step | 7 ms | 7 ms | 5 ms | 3 ms |
+| 1,000 steps in a row | 3023 ms | 2407 ms | 192 ms | 291 ms |
+| 100 steps at once | 287 ms | 287 ms | 61 ms | 139 ms |
+| Resume a hook within a second, after 500 steps | 61 ms | 65.5 ms | 41 ms | 37 ms |
+| Resume a hook by replaying 500 steps | 62.5 ms | 64.5 ms | 40 ms | 33.5 ms |
+| 20 steps passing a 45 KB document | 229 ms | 231 ms | 153 ms | 90 ms |
+| 300 runs of 5 steps, 50 starts at a time | 95.5 runs/s | 101 runs/s | 996 runs/s | 732 runs/s |
 
 Local World:
 
 | Scenario | JS | Fork | Go | Rust |
 | --- | --- | --- | --- | --- |
 | 1 step | 4 ms | 3 ms | 2 ms | 1 ms |
-| 1,000 steps in a row | 2746 ms | 477 ms | 487 ms | 217 ms |
-| 100 steps at once | 80.5 ms | 90 ms | 36 ms | 19.5 ms |
-| Resume a hook within a second, after 500 steps | 57 ms | 58.5 ms | 46 ms | 15.5 ms |
-| Resume a hook by replaying 500 steps | 59.5 ms | 59 ms | 44 ms | 13.5 ms |
-| 20 steps passing a 45 KB document | 189 ms | 174 ms | 179 ms | 121 ms |
-| 300 runs of 5 steps, 50 starts at a time | 243 runs/s | 242 runs/s | 262 runs/s | 654 runs/s |
+| 1,000 steps in a row | 2990 ms | 479 ms | 237 ms | 228 ms |
+| 100 steps at once | 85.5 ms | 91 ms | 39 ms | 20 ms |
+| Resume a hook within a second, after 500 steps | 56 ms | 59.5 ms | 46 ms | 15.5 ms |
+| Resume a hook by replaying 500 steps | 58 ms | 60 ms | 43.5 ms | 14 ms |
+| 20 steps passing a 45 KB document | 194 ms | 164 ms | 151 ms | 99 ms |
+| 300 runs of 5 steps, 50 starts at a time | 232 runs/s | 235 runs/s | 477 runs/s | 600 runs/s |
 
 Cold starts, with compiled code deployed with the function:
 
 | Scenario | JS | Fork | Go | Rust |
 | --- | --- | --- | --- | --- |
-| Start a run from a request | 190 ms | 189 ms | 33.6 ms | 15.3 ms |
-| Run 1 step from a queue message | 292 ms | 320 ms | 42 ms | 25 ms |
-| Resume a hook after 500 steps | 338 ms | 362 ms | 67.5 ms | 42.5 ms |
+| Start a run from a request | 190 ms | 189 ms | 33.8 ms | 15.3 ms |
+| Run 1 step from a queue message | 294 ms | 317 ms | 42 ms | 22 ms |
+| Resume a hook after 500 steps | 338 ms | 355 ms | 64 ms | 38.5 ms |
 
 Cold starts, with nothing cached:
 
 | Scenario | JS | Fork | Go | Rust |
 | --- | --- | --- | --- | --- |
-| Start a run from a request | 282 ms | 284 ms | 376 ms | 15.3 ms |
-| Run 1 step from a queue message | 414 ms | 441 ms | 386 ms | 25 ms |
-| Resume a hook after 500 steps | 472 ms | 493 ms | 410 ms | 42.5 ms |
+| Start a run from a request | 281 ms | 282 ms | 376 ms | 15.3 ms |
+| Run 1 step from a queue message | 413 ms | 439 ms | 385 ms | 22 ms |
+| Resume a hook after 500 steps | 472 ms | 489 ms | 405 ms | 38.5 ms |
 
 The full reports, with ranges, CPU time and memory, are in
 [`results/postgres.md`](results/postgres.md), [`results/local.md`](results/local.md)
